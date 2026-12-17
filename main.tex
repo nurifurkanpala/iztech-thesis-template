@@ -1,4 +1,4 @@
-\documentclass[12pt,a4paper]{report}
+\documentclass[12pt,a4paper,twoside,openany]{report}
 \input{preferences}
 \input{preambles}
 
@@ -6,11 +6,11 @@
 	% Preliminary pages
 	\input{preliminary_pages/00_title_page.tex}
 	\input{preliminary_pages/01_approval_page.tex}
+	\input{preliminary_pages/02_abstract.tex}
+	\input{preliminary_pages/03_ozet.tex}
 	\ifthenelse{\equal{\Acknowledgments}{yes}}{
-		\input{preliminary_pages/02_acknowledgments.tex}
+		\input{preliminary_pages/04_acknowledgments.tex}
 	}{}
-	\input{preliminary_pages/03_abstract.tex}
-	\input{preliminary_pages/04_ozet.tex}
 	\ifthenelse{\equal{\Dedication}{yes}}{
 		\input{preliminary_pages/05_dedication.tex}
 	}{}
@@ -21,7 +21,8 @@
 	\input{preliminary_pages/08_list_of_figures.tex}
 	\input{preliminary_pages/09_list_of_tables.tex}
 	%\input{preliminary_pages/10_list_of_symbols.tex}
-	%\input{preliminary_pages/11_english_turkish_dictionary.tex}
+	%\input{preliminary_pages/11_list_of_abbreviations.tex}
+	%\input{preliminary_pages/12_english_turkish_dictionary.tex}
 	
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -29,11 +30,12 @@
 	%%%%%%%%%%%%%%%%%%%%%%%%%
 
 	% Example chapters and sections
-	\chapter{Introduction}
+	% Do not remove this line. It must be placed once, immediately before the
+	% first chapter: page numbering restarts at 1 and, from here on, chapters,
+	% the references and the appendices start on a right-hand (odd) page.
+	\StartMainMatter
 
-	% Do not remove this line. This line must be placed once immediately after 
-	% the first chapter.
-	\pagenumbering{arabic}
+	\chapter{Introduction}
 
 	\section{Example Section 1}
 	\blindtext[2]
@@ -63,37 +65,54 @@
 	%%%%%%%%%%%%%%%%%%%%%%%
 	%%% END OF THE TEXT %%%
 	%%%%%%%%%%%%%%%%%%%%%%%
+	
+	\chapter*{REFERENCES}
+	\addcontentsline{toc}{chapter}{REFERENCES}
+	\printbibliography[heading=none]
 
-	% Reference Material
-	\printbibliography[heading=bibintoc, title={REFERENCES}]
-
-	\ifthenelse{\equal{\NumberOfAppendices}{1}}{
-		\begin{thesisappendices}
-			\input{chapters/appendices/appendix_a.tex}
-		\end{thesisappendices}
+	% Declaration of generative AI use: right after the references.
+	\ifthenelse{\equal{\AIDeclaration}{yes}}{
+		\chapter*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+		\addcontentsline{toc}{chapter}{DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES IN THE WRITING PROCESS}
+		\AIDeclarationText
 	}{}
-
-	\ifthenelse{\equal{\NumberOfAppendices}{2}}{
-		\begin{thesisappendices}
-			\input{chapters/appendices/appendix_a.tex}
-			\input{chapters/appendices/appendix_b.tex}
-		\end{thesisappendices}
-	}{}
-
-	\ifthenelse{\equal{\NumberOfAppendices}{3}}{
-		\begin{thesisappendices}
-			\input{chapters/appendices/appendix_a.tex}
-			\input{chapters/appendices/appendix_b.tex}
-			\input{chapters/appendices/appendix_c.tex}
-		\end{thesisappendices}
-	}{}
-
-	\ifthenelse{\equal{\NumberOfAppendices}{4}}{
-		\begin{thesisappendices}
-			\input{chapters/appendices/appendix_a.tex}
-			\input{chapters/appendices/appendix_b.tex}
-			\input{chapters/appendices/appendix_c.tex}
-			\input{chapters/appendices/appendix_d.tex}
-		\end{thesisappendices}
-	}{}
+	
+	\ifthenelse{\equal{\NumberOfAppendices}{1}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{2}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{3}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+			\input{chapters/appendices/appendix_c.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{4}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+			\input{chapters/appendices/appendix_c.tex}%
+			\input{chapters/appendices/appendix_d.tex}%
+		\end{thesisappendices}%
+	}{}%
+	
+	% The curriculum vitae has no page number and is not listed in the table of
+	% contents (Thesis Writing Guide, Section 3.5).
+	\chapter*{Curriculum Vitae}
+	\thispagestyle{empty}
+	\pagestyle{empty}
+	\input{chapters/curriculum_vitae.tex}
+	
+	\clearpage
+	\makeatletter
+	\def\clearpage{\def\clearpage{}}
+	\makeatother
 \end{document}

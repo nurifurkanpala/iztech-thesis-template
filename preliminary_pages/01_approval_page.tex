@@ -2,84 +2,105 @@
 
 \thispagestyle{empty}
 
-\begin{spacing}{1}
-	\noindent We approve the thesis of
-	\textbf{\AuthorName{ }\MakeUppercase\AuthorSurname}
-	\vspace{0.5cm}
+% Approval page (Thesis Writing Guide, Section 3.1.3 and Figure 3.3). The page is
+% laid out from top to bottom, so a long name, department or university wraps
+% inside its own column instead of running into a signature line or into the
+% other column. The gaps shrink when five committee members with long
+% affiliations would not fit on the page otherwise.
 
-	\noindent\textbf{Examining Committee Members:}
-	\vspace{0.5cm}
+% "First, Second" on one line if it fits in the given width; otherwise "First,"
+% on one line and "Second" on the next.
+\newlength{\ApprovalTextWidth}
+\newcommand{\ApprovalPair}[3]{%
+	\settowidth{\ApprovalTextWidth}{#2, #3}%
+	\ifdim\ApprovalTextWidth>#1\relax#2,\\#3\else#2, #3\fi}
 
-	\noindent\rule{5cm}{0.1mm}\\
-	\textbf{\CommitteeMemberOneTitle{ }\CommitteeMemberOneName{}
-	\MakeUppercase\CommitteeMemberOneSurname}\\
-	Department of \CommitteeMemberOneDepartment, \CommitteeMemberOneUniversity
-	\vspace{0.5cm}
+% An examining committee member: title and name in bold, the department and the
+% university under it (single-spaced), and a signature line on the right, level
+% with the last line. Arguments: title, name, surname, department, university.
+\newcommand{\ApprovalCommitteeMember}[5]{%
+	\noindent\makebox[\linewidth][l]{%
+		\parbox[b]{9.5cm}{\raggedright
+			\textbf{#1 #2 \MakeUppercase{#3}}\\
+			\ApprovalPair{9.5cm}{#4}{#5}}%
+		\hfill\rule{4cm}{0.8pt}\hspace*{1cm}}\par}
 
-	\noindent\rule{5cm}{0.1mm}\\
-	\textbf{\CommitteeMemberTwoTitle{ }\CommitteeMemberTwoName{}
-	\MakeUppercase\CommitteeMemberTwoSurname}\\
-	Department of \CommitteeMemberTwoDepartment, \CommitteeMemberTwoUniversity
-	\vspace{0.5cm}
+% A block of the lower part: a signature line, then title and name in bold, the
+% role and the university (1.5 line spacing). Arguments: column width, title and
+% name, surname, role, university.
+\newcommand{\ApprovalSignature}[5]{%
+	\parbox[t]{#1}{\setstretch{1.5}\raggedright
+		\rule{4.4cm}{0.8pt}\\
+		\textbf{#2 \MakeUppercase{#3}}\\
+		#4\\
+		#5}}
 
-	\noindent\rule{5cm}{0.1mm}\\
-	\textbf{\CommitteeMemberThreeTitle{ }\CommitteeMemberThreeName{}
-	\MakeUppercase\CommitteeMemberThreeSurname}\\
-	Department of \CommitteeMemberThreeDepartment, \CommitteeMemberThreeUniversity
-	\vspace{0.5cm}
+\begingroup
+\setstretch{1}
+\setlength{\parindent}{0pt}
 
-	\ifthenelse{\equal{\ForthCommitteeMember}{yes}}{
-		\noindent\rule{5cm}{0.1mm}\\
-		\textbf{\CommitteeMemberFourTitle{ }\CommitteeMemberFourName{}
-		\MakeUppercase\CommitteeMemberFourSurname}\\
-		Department of \CommitteeMemberFourDepartment, \CommitteeMemberFourUniversity
-		\vspace{0.5cm}
-	}{}
+\noindent We approve the thesis of \textbf{\AuthorName{} \MakeUppercase{\AuthorSurname}}
 
-	\ifthenelse{\equal{\FifthCommitteeMember}{yes}}{
-		\noindent\rule{5cm}{0.1mm}\\
-		\textbf{\CommitteeMemberFiveTitle{ }\CommitteeMemberFiveName{}
-		\MakeUppercase\CommitteeMemberFiveSurname}\\
-		Department of \CommitteeMemberFiveDepartment, \CommitteeMemberFiveUniversity
-		\vspace{0.5cm}
-	}{}
+\vspace{1cm}
+\noindent\textbf{Examining Committee Members:}
 
-	\begin{textblock*}{\textwidth}(3.5cm,17cm)
-		\noindent\rule{5cm}{0.1mm}\\
-		\textbf{\SupervisorTitle{ }\SupervisorName{}
-		\MakeUppercase\SupervisorSurname}\\
-		Department of \SupervisorDepartment\\
-		\SupervisorUniversity
-	\end{textblock*}
+\vspace{1.2cm minus 0.6cm}
+\ApprovalCommitteeMember{\CommitteeMemberOneTitle}{\CommitteeMemberOneName}
+	{\CommitteeMemberOneSurname}{\CommitteeMemberOneDepartment}
+	{\CommitteeMemberOneUniversity}
 
-	\ifthenelse{\equal{\CoSupervisor}{yes}}{
-		\begin{textblock*}{\textwidth}(12cm,17cm)
-			\noindent\rule{5cm}{0.1mm}\\
-			\textbf{\CoSupervisorTitle{ }\CoSupervisorName{}
-			\MakeUppercase\CoSupervisorSurname}\\
-			Department of \CoSupervisorDepartment\\
-			\CoSupervisorUniversity
-		\end{textblock*}
-	}{}
-	
-	\begin{textblock*}{\textwidth}(14cm,16cm)
-		\textbf{\ApprovalPageDate}
-	\end{textblock*}
+\vspace{1.5cm minus 1cm}
+\ApprovalCommitteeMember{\CommitteeMemberTwoTitle}{\CommitteeMemberTwoName}
+	{\CommitteeMemberTwoSurname}{\CommitteeMemberTwoDepartment}
+	{\CommitteeMemberTwoUniversity}
 
-	\begin{textblock*}{\textwidth}(3.5cm,20cm)
-		\noindent\rule{5cm}{0.1mm}\\
-		\textbf{\HeadOfTheDepartmentTitle{ }\HeadOfTheDepartmentName{}
-		\MakeUppercase\HeadOfTheDepartmentSurname}\\
-		Head of the Department of\\
-		\HeadOfTheDepartmentDepartment
-	\end{textblock*}
+\vspace{1.5cm minus 1cm}
+\ApprovalCommitteeMember{\CommitteeMemberThreeTitle}{\CommitteeMemberThreeName}
+	{\CommitteeMemberThreeSurname}{\CommitteeMemberThreeDepartment}
+	{\CommitteeMemberThreeUniversity}
 
-	\begin{textblock*}{\textwidth}(12cm,20cm)
-		\noindent\rule{5cm}{0.1mm}\\
-		\textbf{\HeadOfTheGraduateSchoolTitle{ }\HeadOfTheGraduateSchoolName{}
-		\MakeUppercase\HeadOfTheGraduateSchoolSurname}\\
-		Dean of the Graduate School of\\
-		Engineering and Sciences
-	\end{textblock*}
-\end{spacing}
+\ifthenelse{\equal{\ForthCommitteeMember}{yes}}{
+	\vspace{1.5cm minus 1cm}
+	\ApprovalCommitteeMember{\CommitteeMemberFourTitle}{\CommitteeMemberFourName}
+		{\CommitteeMemberFourSurname}{\CommitteeMemberFourDepartment}
+		{\CommitteeMemberFourUniversity}
+}{}
+
+\ifthenelse{\equal{\FifthCommitteeMember}{yes}}{
+	\vspace{1.5cm minus 1cm}
+	\ApprovalCommitteeMember{\CommitteeMemberFiveTitle}{\CommitteeMemberFiveName}
+		{\CommitteeMemberFiveSurname}{\CommitteeMemberFiveDepartment}
+		{\CommitteeMemberFiveUniversity}
+}{}
+
+% The date, in bold, centred under the signature lines.
+\vspace{0.85cm minus 0.4cm}
+\noindent\makebox[\linewidth][r]{%
+	\makebox[4cm]{\textbf{\ApprovalPageDate}}\hspace*{1cm}}
+
+\vfill
+\noindent\makebox[\linewidth][l]{%
+	\ApprovalSignature{7.8cm}{\SupervisorTitle{} \SupervisorName}
+		{\SupervisorSurname}
+		{\ApprovalPair{7.6cm}{Supervisor}{\SupervisorDepartment}}
+		{\SupervisorUniversity}%
+	\ifthenelse{\equal{\CoSupervisor}{yes}}{%
+		\ApprovalSignature{7.2cm}{\CoSupervisorTitle{} \CoSupervisorName}
+			{\CoSupervisorSurname}
+			{\ApprovalPair{7cm}{Co-Supervisor}{\CoSupervisorDepartment}}
+			{\CoSupervisorUniversity}%
+	}{}}
+
+\vspace{1.55cm minus 0.7cm}
+\noindent\makebox[\linewidth][l]{%
+	\ApprovalSignature{7.8cm}{\HeadOfTheDepartmentTitle{} \HeadOfTheDepartmentName}
+		{\HeadOfTheDepartmentSurname}{Head of the Department}
+		{İzmir Institute of Technology}%
+	\ApprovalSignature{7.2cm}{\HeadOfTheGraduateSchoolTitle{} \HeadOfTheGraduateSchoolName}
+		{\HeadOfTheGraduateSchoolSurname}{Dean of the Graduate School}
+		{İzmir Institute of Technology}}
+
+\vspace{0.4cm minus 0.4cm}
+\endgroup
+
 ~\pagebreak

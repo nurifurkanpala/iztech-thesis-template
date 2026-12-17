@@ -1,47 +1,42 @@
 \pagenumbering{roman}
+% The inside cover page (Thesis Writing Guide, Section 3.1.2 and Figure 3.2).
+% Everything is bold and single-spaced. The spaces between the parts are given
+% in empty single-spaced 12 pt lines (13.8 pt, as in Word): 5 above the title,
+% 7 to 10 after the title (fewer for a longer title), 3 before and after the
+% degree, 5 before "by" and 5 to 7 before the date.
 \thispagestyle{empty}
-
-\begin{center}
-	\begin{textblock*}{\textwidth}(3.5cm,4.8cm)
-		\textbf{\fontsize{18pt}{27pt}\selectfont\MakeUppercase\ThesisTitle}
-	\end{textblock*}
-
-	\begin{textblock*}{\textwidth}(3.5cm,9.8cm)
-		\begin{spacing}{1}
-			{\fontsize{14}{16}\bf
-				A Thesis Submitted to\\
-				the Graduate School of Engineering and Sciences of\\
-				İzmir Institute of Technology\\
-				in Partial Fulfillment of the Requirements for the Degree of\\
-				~\\
-				\ifthenelse{\equal{\ThesisType}{master}}{
-					MASTER OF SCIENCE\\
-				}{
-					DOCTOR OF PHILOSOPHY\\
-				}
-				~\\
-				in \DepartmentName
-			}
-		\end{spacing}
-	\end{textblock*}
-
-	\begin{textblock*}{\textwidth}(3.5cm,17cm)
-		\begin{spacing}{1}
-			{\fontsize{14}{16}\bf
-				by\\
-				\AuthorName{ }\MakeUppercase\AuthorSurname
-			}
-		\end{spacing}
-	\end{textblock*}
-
-	\begin{textblock*}{\textwidth}(3.5cm,22.8cm)
-		\begin{spacing}{1}
-			{\fontsize{14}{16}\bf
-			\DefenceMonth{ }\DefenceYear\\
-				İZMİR
-			}
-		\end{spacing}
-	\end{textblock*}
-\end{center}
-
+\begingroup
+\setstretch{1}% the body text is 1.5-spaced; the title page is not
+\newcommand{\TitlePageSpace}[1]{\vspace{\dimexpr 13.8pt*(#1)\relax}}%
+\centering
+\bfseries
+% The title is the first line of the page, so \topskip places it: 5 empty lines
+% and the height of an 18 pt line below the top margin.
+\setlength{\topskip}{85pt}%
+{\fontsize{18}{21}\selectfont\MakeUppercase{\ThesisTitle}\par
+	\xdef\TitlePageTitleLines{\the\prevgraf}}
+% 10, 9, 8 or 7 empty lines after a title of 1, 2, 3 or more lines
+\TitlePageSpace{\ifnum\TitlePageTitleLines>3 7\else 11-\TitlePageTitleLines\fi}
+{\fontsize{14}{16}\selectfont
+	A Thesis Submitted to\\
+	the Graduate School of\\
+	İzmir Institute of Technology\\
+	in Partial Fulfillment of the Requirements for the Degree of\par}
+\TitlePageSpace{3}
+{\fontsize{14}{16}\selectfont
+	\ifthenelse{\equal{\ThesisType}{master}}{MASTER OF SCIENCE}{DOCTOR OF PHILOSOPHY}\par}
+\TitlePageSpace{3}
+{\fontsize{14}{16}\selectfont
+	in \DepartmentName\par}
+\TitlePageSpace{5}
+{\fontsize{14}{16}\selectfont
+	by\\
+	\AuthorName{} \MakeUppercase{\AuthorSurname}\par}
+% 7 empty lines before the date, 6 after a title of 4 lines and 5 after a
+% longer one, so that the page does not overflow
+\TitlePageSpace{\ifnum\TitlePageTitleLines>4 5\else\ifnum\TitlePageTitleLines>3 6\else 7\fi\fi}
+{\fontsize{14}{16}\selectfont
+	\DefenceMonth{, }\DefenceYear\\
+	İZMİR\par}
+\endgroup
 ~\pagebreak

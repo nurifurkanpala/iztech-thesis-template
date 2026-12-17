@@ -8,26 +8,42 @@
 % dummy text anymore.
 \usepackage{blindtext}
 
-% This package is for placing textboxes at the desired positions.
-\usepackage[absolute,overlay]{textpos}
-
-% This package for the hyperlinks.
-\usepackage[hidelinks,unicode]{hyperref}
-
 % This part is for positioning the page numberings.
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\footskip=0.5cm
-\fancyhfoffset[RO,L]{0.5cm}
-\rfoot{\thepage}
+\cfoot{\thepage}
 \makeatletter
+% Preliminary pages follow each other directly and are printed on one side only
+% (their backs are left blank), so each of them is a right-hand page with the
+% 3.5 cm binding margin on the left. From page 1 on, the thesis is printed on
+% both sides: the margins are mirrored, and chapters, the references, the
+% appendices, etc. start on a right-hand (odd) page; a blank page, which keeps
+% its page number, is added when needed (Thesis Writing Guide, Sections 2.2 and
+% 3.1). \StartMainMatter switches this on.
+\@openrightfalse
+\AddToHook{begindocument/end}{\global\@twosidefalse}
+% (Each preliminary page already ends with a page break, so no \clearpage here;
+% an extra one would add an empty page before Chapter 1.)
+\newcommand{\StartMainMatter}{\pagenumbering{arabic}\global\@twosidetrue\global\@openrighttrue}
 \renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
 	\thispagestyle{fancy}
 	\global\@topnum\z@
 	\@afterindentfalse
 	\secdef\@chapter\@schapter}
+\makeatother
+
+% Global chapter wrapper to automatically uppercase chapter names in the TOC.
+\makeatletter
+\let\origchapter\chapter
+\def\chapter{%
+	\@ifstar{\@mycstarred}{\@mycunstarred}%
+}
+\def\@mycstarred#1{\origchapter*{#1}}
+\def\@mycunstarred{\@ifnextchar[{\@mycopt}{\@mycnoopt}}
+\def\@mycopt[#1]#2{\origchapter[\MakeUppercase{#1}]{#2}}
+\def\@mycnoopt#1{\origchapter[\MakeUppercase{#1}]{#1}}
 \makeatother
 
 % This package is to set the paper type and margins.
@@ -37,21 +53,63 @@
 	left   = 3.5cm,
 	top    = 2.5cm,
 	right  = 2.5cm,
-	bottom = 2.5cm
+	bottom = 2.5cm,
+	footskip = 0.75cm
+}
+% fancyhdr is loaded before geometry, so match the footer width to the final
+% text block; otherwise the page number is not centered under the text.
+\fancyhfoffset{0pt}
+
+% This package is for placing textboxes at the desired positions.
+\usepackage[absolute,overlay]{textpos}
+
+% Font encoding and languages. The T1 encoding prints Turkish letters and
+% characters such as <, > and | correctly, and lets words that contain Turkish
+% letters be hyphenated. English is the main language; the Özet page switches
+% to Turkish hyphenation (Thesis Writing Guide, Section 2.8).
+\usepackage[T1]{fontenc}
+\usepackage[shorthands=off,turkish,main=english]{babel}
+\usepackage{csquotes}
+% Names used in headings and lists. With babel they are set through
+% \captionsenglish; otherwise babel brings back its own English names
+% ("Contents", "Chapter", "Appendix").
+\addto\captionsenglish{%
+	\renewcommand{\contentsname}{TABLE OF CONTENTS}%
+	\renewcommand{\listfigurename}{LIST OF FIGURES}%
+	\renewcommand{\listtablename}{LIST OF TABLES}%
+	\renewcommand{\chaptername}{CHAPTER}%
+	\renewcommand{\appendixname}{APPENDIX}%
 }
 
 % These packages are to set the font as Times New Roman.
 \usepackage{newtxtext}
 \usepackage{newtxmath}
+
+% Font expansion lets justified lines get by with fewer stretched word spaces
+% (Thesis Writing Guide, Section 2.8). Character protrusion stays off so that
+% the text block keeps its exact margins.
+\usepackage[protrusion=false]{microtype}
+
 \usepackage{titlesec}
+
+% Headings at the top of a page (CHAPTER 1, ABSTRACT, TABLE OF CONTENTS,
+% REFERENCES, ...) are written in 16 pt bold capital letters and centred. Their
+% first line is at the same height on every page, 15 pt below the top margin,
+% as on the pages of the guide; a title of more than one line is 1.5 spaced.
+\newcommand{\ThesisHeadingFont}{\normalfont\linespread{1}\fontsize{16}{24}\selectfont\bfseries}
+\newcommand{\ThesisHeadingStart}{\prevdepth=-1000pt\relax}
+\newcommand{\ThesisHeadingSkip}{-13.8pt}
+\newcommand{\ThesisPageHeading}[1]{%
+	\vspace*{\ThesisHeadingSkip}\ThesisHeadingStart
+	{\centering\ThesisHeadingFont\strut#1\par}}
 
 % To set the chapter headings
 \titleformat{\chapter}
 	[display]
-	{\vspace{-3cm}\centering\normalfont\fontsize{16}{24}\selectfont\bfseries}
+	{\ThesisHeadingStart\centering\ThesisHeadingFont}
 	{CHAPTER \thechapter}
-	{0.5cm}{\MakeUppercase}
-	[\vspace{-0.2cm}]
+	{1.25cm}{\MakeUppercase}
+	[\vspace{0.80cm}]
 
 % To set the section headings
 \titleformat{\section}
@@ -74,12 +132,24 @@
 	{\thesubsubsection.}
 	{0.5em}{}
 
+% To set the paragraph headings, the fifth numbering level (1.1.2.2.1.). They
+% look like the other subheadings (Thesis Writing Guide, Section 3.2.1).
+\titleformat{\paragraph}
+	[hang]
+	{\normalfont\fontsize{14}{14}\selectfont\bfseries}
+	{\theparagraph.}
+	{0.5em}{}
+
 % Set the default font size as 12
 \fontsize{12}{12}
 
-% Left one space before and after the headings
+% Subheadings are separated from the text before and after them by one empty
+% 1.5-spaced line (Thesis Writing Guide, Section 3.2.1).
+\titlespacing*{\chapter}{0pt}{\ThesisHeadingSkip}{20pt}
 \titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
 \titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\paragraph}{0pt}{\baselineskip}{\baselineskip}
 
 % It is for the spacing.
 \usepackage{setspace}
@@ -89,75 +159,221 @@
 \newcommand{\OneAndHalfSpacing}{\vspace{0.15cm}}
 \newcommand{\DoubleOneAndHalfSpacing}{\vspace{1.30cm}}
 
-% Set indentations
+% Set indentations: paragraphs are indented by 1.27 cm, with no space between
+% them (Thesis Writing Guide, Section 2.7).
 \setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
 \usepackage{indentfirst}
+
+% Pages are not stretched to reach the bottom margin: stretching would enlarge
+% the prescribed spaces around headings, figures, tables and equations and
+% between paragraphs. A page may therefore end a line or two early when a
+% heading, a figure or the last lines of a paragraph move to the next page.
+\raggedbottom
+
+% A paragraph is not split so that a single line of it stays at the bottom of
+% a page or goes on to the next page, a heading keeps at least two lines of its
+% text below it, and no page ends with a hyphenated word (Thesis Writing Guide,
+% Section 2.8).
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\makeatletter
+\@clubpenalty=\clubpenalty
+\makeatother
+
+% Block quotations (the quote and quotation environments) are written in 10 pt
+% with single line spacing, indented from the left margin (Thesis Writing Guide,
+% Section 3.2.4).
+\usepackage{etoolbox}
+\AtBeginEnvironment{quote}{\setstretch{1}\fontsize{10}{12}\selectfont}
+\AtBeginEnvironment{quotation}{\setstretch{1}\fontsize{10}{12}\selectfont}
+
+% Footnotes are numbered through the whole thesis and written below a 5 cm
+% line, starting 1 cm from the left margin, in 10 pt with single line spacing
+% (Thesis Writing Guide, Section 3.2.5).
+\counterwithout{footnote}{chapter}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 5cm\kern2.6pt}
+\makeatletter
+\AtBeginDocument{%
+	\renewcommand\@makefntext[1]{%
+		\setlength{\parindent}{1cm}%
+		\noindent\hspace*{1cm}\@thefnmark.\,\,#1}}
+\makeatother
 
 % Set bibliography
 \ifthenelse{\equal{\BibliographyPreferences}{chicago}}{
 	\usepackage[authordate,backend=biber]{biblatex-chicago}
 }{}
 \ifthenelse{\equal{\BibliographyPreferences}{acs}}{
-	\usepackage[style=chem-acs,backend=biber]{biblatex}
+	\usepackage[style=chem-acs,backend=biber,doi=true]{biblatex}
+	\DeclareFieldFormat{labelnumberwidth}{#1.}
+	% The DOI is given as a link after a full stop, as in "... 2011, 77, 399-411.
+	% https://doi.org/10.1086/725865." (Thesis Writing Guide, Section 3.3.1).
+	\DeclareFieldFormat{doi}{\url{https://doi.org/#1}}
+	\renewbibmacro*{doi+eprint+url}{%
+		\iftoggle{bbx:doi}{\setunit{\adddot\space}\printfield{doi}}{}%
+		\newunit\newblock
+		\iftoggle{bbx:eprint}{\usebibmacro{eprint}}{}%
+		\newunit\newblock
+		\iftoggle{bbx:url}{\usebibmacro{url+urldate}}{}}
+	% The numbers are at the left margin and the text of each entry, every line
+	% of it, is indented by 1 cm (Thesis Writing Guide, Section 3.3.1).
+	\defbibenvironment{bibliography}
+		{\list
+			{\printtext[labelnumberwidth]{%
+				\printfield{labelprefix}%
+				\printfield{labelnumber}}}
+			{\setlength{\leftmargin}{1cm}%
+			 \setlength{\labelsep}{0.5em}%
+			 \setlength{\labelwidth}{\dimexpr\leftmargin-\labelsep\relax}%
+			 \setlength{\itemsep}{\bibitemsep}%
+			 \setlength{\parsep}{\bibparsep}}%
+			\renewcommand*{\makelabel}[1]{##1\hss}}
+		{\endlist}
+		{\item}
 }{}
+% List every author in the references; "et al." is not allowed there (Thesis
+% Writing Guide, Section 3.3.1). In-text citations may still shorten the list.
+\ExecuteBibliographyOptions{maxbibnames=999,minbibnames=999}
+% The reference list is aligned to the left (not justified) and indented by
+% 1 cm. Each entry is single-spaced, with one empty single-spaced line (double
+% spacing) between entries (Thesis Writing Guide, Section 3.3.1).
+\setlength{\bibhang}{1cm}
+\renewcommand{\bibfont}{\setstretch{1}\raggedright}
+\setlength{\bibitemsep}{14.5pt}
 \addbibresource{references.bib}
 \declarecommand{\cite}[1]{\autocite{#1}}
 
 % Set appendices
 \RequirePackage[toc,title]{appendix}
-\AtBeginDocument{\renewcommand\appendixname{APPENDIX}}
 \AtBeginDocument{\renewcommand{\appendixtocname}{APPENDICES}}
-\newenvironment{thesisappendices}{
-	\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}}
-	\addtocontents{toc}{\protect\vskip20pt}
-	\addtocontents{toc}{\protect\setlength{\cftbeforechapskip}{1pt}}
-	\begin{appendices}
-	\titleformat{\chapter}[display]
-		{\vspace{-3cm}\centering\normalfont\fontsize{16}{24}\selectfont\bfseries}
-		{APPENDIX \thechapter}
-		{0.5cm}{\MakeUppercase}
-		[\vspace{-0.2cm}]
-}{
-	\end{appendices}
-}
+\makeatletter
+% With more than one appendix: an "APPENDICES" heading, then "APPENDIX A",
+% "APPENDIX B", ... With a single appendix: only "APPENDIX", without a letter
+% and without the "APPENDICES" heading (Thesis Writing Guide, Section 3.4).
+% Figures and tables in appendices are numbered A.1, A.2, ... in both cases.
+\newcommand{\thesisgobble}[1]{}
+\newenvironment{thesisappendices}{%
+	\ifthenelse{\equal{\NumberOfAppendices}{1}}{%
+		\appendix%
+		\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\protect\thesisgobble}}%
+		\titleformat{\chapter}[display]%
+		{\ThesisHeadingStart\centering\ThesisHeadingFont}%
+		{APPENDIX}%
+		{1.25cm}{\MakeUppercase}%
+		[\vspace{0.80cm}]%
+	}{%
+		\cleardoublepage
+		\ThesisPageHeading{APPENDICES}%
+		% The same distance as between "CHAPTER 1" and the chapter title.
+		\vspace{\dimexpr 1.25cm-\ThesisHeadingSkip\relax}%
+		\addtocontents{toc}{\protect\vspace{\cftbeforechapskip}}%
+		\addcontentsline{toc}{chapter}{APPENDICES}%
+		\appendix%
+		\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}}%
+		\addtocontents{toc}{\protect\setlength{\protect\cftchapindent}{1.5em}}%
+		\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{\protect\thesistocappnumwidth}}%
+		\titleformat{\chapter}[display]%
+		{\ThesisHeadingStart\centering\ThesisHeadingFont}%
+		{APPENDIX \thechapter}%
+		{1.25cm}{\MakeUppercase}%
+		[\vspace{0.80cm}]%
+		\let\origclearpage\clearpage
+		\def\clearpage{\let\clearpage\origclearpage}%
+	}%
+}{%
+	\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{}}%
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapindent}{0pt}}%
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{\protect\thesistocchapnumwidth}}%
+}%
+\makeatother
 
 % Set text block center
 \newcommand{\TextBlockCenter}{\dimexpr\paperwidth/2-\textwidth/2}
 
 % Set the table of contents
-\AtBeginDocument{\renewcommand\chaptername{CHAPTER}}
 \setcounter{secnumdepth}{5}
 \setcounter{tocdepth}{5}
-\usepackage[nottoc]{tocbibind}
+\usepackage[notbib]{tocbibind}
 \RequirePackage[titles]{tocloft}
-\renewcommand{\contentsname}{TABLE OF CONTENTS}
-\renewcommand{\listtablename}{LIST OF TABLES\vspace{0.5cm}}
-\renewcommand{\listfigurename}{LIST OF FIGURES\vspace{0.5cm}}
 \renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftdotsep}{1}
 \renewcommand{\cftchapfont}{\normalfont}
 \renewcommand{\cftchappagefont}{} 
 \renewcommand{\cftpartpagefont}{}
-\renewcommand{\cftsecaftersnum}{.}
-\setlength{\cftbeforechapskip}{20pt}
+\setlength{\cftbeforechapskip}{0pt}
 \setlength{\cftbeforetoctitleskip}{0pt}
 \setlength{\cftbeforeloftitleskip}{0pt}
 \setlength{\cftbeforelottitleskip}{0pt}
-\renewcommand\cftchappresnum{\chaptername~}
-\renewcommand\cftchapaftersnum{. \ \ }
-\renewcommand\cftsubsecaftersnum{.}
-\newlength{\mytoclength}
-\settowidth{\mytoclength}{\cftchappresnum\cftchapaftersnum}
-\addtolength\cftchapnumwidth{\mytoclength}
-\setlength{\cftsecindent}{5.5em}
-\setlength{\cftsubsecindent}{6.25em}
-\setlength{\cftsubsubsecindent}{7em}
-\setlength{\cftparaindent}{7.75em}
-\setlength{\cftsubparaindent}{8.5em}
-
-% Set lists
 \makeatletter
+\renewcommand{\cftchappresnum}{\chaptername\space}
+\let\origcontentsline\contentsline
+\renewcommand{\contentsline}[3]{%
+	\ifthenelse{\equal{#1}{chapter}}{%
+		\def\@tempA{#2}%
+		\def\@tempB{\numberline}%
+		\ifx\@tempA\@tempB
+		\else
+		\renewcommand{\cftchappresnum}{}%
+		\fi
+	}{}%
+	\origcontentsline{#1}{#2}{#3}%
+}
+\makeatother
+% "CHAPTER 1" and "APPENDIX A" are followed by at least a quad, and the titles of
+% all chapters (and of all appendices) start at the same place. The widths are
+% measured with the words as they are printed, for up to 99 chapters.
+\renewcommand\cftchapaftersnum{\quad}
+\newlength{\thesistocchapnumwidth}
+\newlength{\thesistocappnumwidth}
+\AtBeginDocument{%
+	\settowidth{\thesistocchapnumwidth}{\normalfont\chaptername\space 00\quad}%
+	\settowidth{\thesistocappnumwidth}{\normalfont\appendixname\space W\quad}%
+	\setlength{\cftchapnumwidth}{\thesistocchapnumwidth}}
+\setlength{\cftsecindent}{2em}
+\setlength{\cftsubsecindent}{2.5em}
+\setlength{\cftsubsubsecindent}{3em}
+\setlength{\cftparaindent}{3.5em}
+\setlength{\cftsubparaindent}{4em}
+\setlength{\cftchapindent}{0pt}
+% Heading numbers end with a dot (1.1., 1.1.1.), as in the guide; the table of
+% contents repeats the headings exactly.
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\renewcommand{\cftparaaftersnum}{.}
+\renewcommand{\cftsubparaaftersnum}{.}
+
+\makeatletter
+% Set lists. Entries start at the left margin (Thesis Writing Guide, Figure 3.6
+% and the lists of the guide itself).
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+% "Figure"/"Table" and "Page" head the list of figures and the list of tables,
+% and they are repeated at the top of every following page of these lists
+% (Thesis Writing Guide, Sections 3.1.9 and 3.1.10). A mark records which list a
+% page belongs to; on the following pages the words are printed where the first
+% line of the page would be, and the entries start below them as on the first
+% page. All entries are separated by one empty single-spaced line, also where a
+% new chapter starts (Notes on the List of Figures and the List of Tables).
+\NewMarkClass{thesislist}
+\newcommand{\thesislistcontinues}[2]{%
+	\InsertMark{thesislist}{#1}%
+	\setlength{\topskip}{\dimexpr\topskip+#2+\baselineskip\relax}%
+	\let\addvspace\@gobble}
+\newcommand{\thesislistends}{\InsertMark{thesislist}{}}
+\newcommand{\thesislistheadrow}{%
+	\ifthenelse{\equal{\TopMark{thesislist}}{}}{}{%
+		\put(\strip@pt\dimexpr 1in+\hoffset+\oddsidemargin\relax,
+			-\strip@pt\dimexpr 1in+\voffset+\topmargin+\headheight+\headsep+12pt\relax){%
+			\makebox[\textwidth][l]{\normalfont\normalsize
+				\textbf{\underline{\TopMark{thesislist}}}\hfill\textbf{\underline{Page}}}}}}
+\AddToHook{shipout/foreground}{\thesislistheadrow}
+\AddToHook{cmd/listoffigures/after}{\thesislistends}
+\AddToHook{cmd/listoftables/after}{\thesislistends}
 \newlength{\latexpnumwidth}
 \setlength{\latexpnumwidth}{\@pnumwidth}
 \renewcommand{\cfttabpresnum}{\tablename~}
@@ -168,6 +384,7 @@
 \addtocontents{lot}{\protect\cftsetpnumwidth{25pt}}
 \addtocontents{lot}{\protect\renewcommand{\protect\cftdot}{}}
 \addtocontents{lot}{\protect\contentsline{table}{\numberline{\textbf{\underline{\tablename}~}}}{\textbf{\underline{Page}}}{}{}}
+\addtocontents{lot}{\protect\thesislistcontinues{\tablename}{\protect\cftbeforetabskip}}
 \addtocontents{lot}{\protect\renewcommand{\protect\cftdot}{\origcftdot}}
 \renewcommand{\cftfigpresnum}{\figurename~}
 \newlength{\myloflength}
@@ -178,20 +395,46 @@
 \addtocontents{lof}{\protect\renewcommand{\protect\cftdot}{}}
 \phantomsection\addtocontents{lof}{
 \protect\contentsline{figure}{\numberline{\textbf{\underline{\figurename}~}}}{\textbf{\underline{Page}}}{}{}}
+\addtocontents{lof}{\protect\thesislistcontinues{\figurename}{\protect\cftbeforefigskip}}
 \addtocontents{lof}{\protect\renewcommand{\protect\cftdot}{\origcftdot}}
 \makeatother
-\renewcommand{\cftfigaftersnum}{.}
-\renewcommand{\cfttabaftersnum}{.}
 
 % Remove the colon in the captions of the figures and tables
 \usepackage{caption}
-\DeclareCaptionLabelSeparator{dotspace}{.\hspace*{0.5em}}
-\captionsetup[table]{labelsep=dotspace}
-\captionsetup[figure]{labelsep=dotspace}
+\DeclareCaptionLabelSeparator{dotspace}{\hspace*{0.5em}}
+% Captions are left-aligned and single-spaced; a second line starts under the
+% first word after the number (Thesis Writing Guide, Section 3.2.2).
+\captionsetup[table]{labelsep=dotspace, format=hang, justification=raggedright, singlelinecheck=false, font=singlespacing}
+\captionsetup[figure]{labelsep=dotspace, format=hang, justification=raggedright, singlelinecheck=false, font=singlespacing}
 
-% Figure spacings
-\BeforeBeginEnvironment{figure}{\vspace{1cm}}
-\AfterEndEnvironment{figure}{\vspace{1cm}}
+% Figures and tables are separated from the text by 2 x 1.5 lines (three single
+% lines) and from each other by three lines. Material that takes up more than
+% half a page goes on a page of its own, centred vertically (Thesis Writing
+% Guide, Section 3.2.2).
+\makeatletter
+\setlength{\intextsep}{43.5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{43.5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{43.5pt plus 2pt minus 2pt}
+\setlength{\@fpsep}{43.5pt plus 2fil}
+\makeatother
+\renewcommand{\topfraction}{0.5}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.5}
+\renewcommand{\floatpagefraction}{0.5}
+
+% Equations are separated from the text by 2 x 1.5 lines (Thesis Writing Guide,
+% Section 3.2.3). Every \normalsize resets these lengths, so they are set again
+% each time; setspace would also multiply them by the line spacing.
+\renewcommand{\displayskipstretch}{1}
+\newcommand{\thesisdisplayskips}{%
+	\setlength{\abovedisplayskip}{43.5pt plus 2pt minus 2pt}%
+	\setlength{\belowdisplayskip}{43.5pt plus 2pt minus 2pt}%
+	\setlength{\abovedisplayshortskip}{43.5pt plus 2pt minus 2pt}%
+	\setlength{\belowdisplayshortskip}{43.5pt plus 2pt minus 2pt}}
+\makeatletter
+\expandafter\g@addto@macro\csname normalsize \endcsname{\thesisdisplayskips}
+\makeatother
+\thesisdisplayskips
 
 % Set up chapter-based numbering for figures and tables
 \usepackage{chngcntr}
@@ -205,8 +448,9 @@
 \renewcommand{\thetable}{\thechapter.\arabic{table}}
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}
 
-% Eliminate the footskip warning
-\setlength{\footskip}{14.49998pt}
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt}
 
 % Other useful packages
 \usepackage{url}
@@ -216,3 +460,6 @@
 \usepackage{mathtools}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.7}
+
+% This package for the hyperlinks.
+\usepackage[hidelinks,unicode]{hyperref}
