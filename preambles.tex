@@ -24,6 +24,22 @@
 % 3.1). \StartMainMatter switches this on.
 \@openrightfalse
 \AddToHook{begindocument/end}{\global\@twosidefalse}
+% The blank back of every preliminary page is added here, after the page is
+% shipped out, so that it follows also the pages that LaTeX breaks by itself
+% (a long table of contents, for example). The blank back has no page number and
+% is not counted: the abstract stays "iii" (Section 2.9), and since the
+% preliminary pages then take an even number of sides, page 1 is printed on a
+% right-hand side.
+% hyperref does not see this page, so its PDF page label (an empty one) is stored
+% here; otherwise PDF viewers would show the page numbers one page off.
+\AddToHook{shipout/after}{\if@twoside\else\thesisblankback\fi}
+\newcommand{\thesisblankback}{%
+	\RawShipout\hbox{}%
+	\ifdefined\HyPL@StorePageLabel
+		\HyPL@StorePageLabel{/P()}%
+		\global\advance\Hy@abspage\@ne
+		\gdef\HyPL@LastType{init}%
+	\fi}
 % (Each preliminary page already ends with a page break, so no \clearpage here;
 % an extra one would add an empty page before Chapter 1.)
 \newcommand{\StartMainMatter}{\pagenumbering{arabic}\global\@twosidetrue\global\@openrighttrue}
