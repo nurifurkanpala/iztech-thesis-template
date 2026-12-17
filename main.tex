@@ -30,11 +30,12 @@
 	%%%%%%%%%%%%%%%%%%%%%%%%%
 
 	% Example chapters and sections
-	\chapter{Introduction}
+	% Do not remove this line. It must be placed once, immediately before the
+	% first chapter: page numbering restarts at 1 and, from here on, chapters,
+	% the references and the appendices start on a right-hand (odd) page.
+	\StartMainMatter
 
-	% Do not remove this line. This line must be placed once immediately after 
-	% the first chapter.
-	\pagenumbering{arabic}
+	\chapter{Introduction}
 
 	\section{Example Section 1}
 	\blindtext[2]
@@ -68,11 +69,13 @@
 	\chapter*{REFERENCES}
 	\addcontentsline{toc}{chapter}{REFERENCES}
 	\printbibliography[heading=none]
-	
-	\ifthenelse{\equal{\NumberOfAppendices}{0}}{}{
-		\addtocontents{toc}{\protect\vspace{\cftbeforechapskip}}
-		\addcontentsline{toc}{chapter}{APPENDICES}
-	}
+
+	% Declaration of generative AI use: right after the references.
+	\ifthenelse{\equal{\AIDeclaration}{yes}}{
+		\chapter*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+		\addcontentsline{toc}{chapter}{DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES IN THE WRITING PROCESS}
+		\AIDeclarationText
+	}{}
 	
 	\ifthenelse{\equal{\NumberOfAppendices}{1}}{%
 		\begin{thesisappendices}%
@@ -101,8 +104,11 @@
 		\end{thesisappendices}%
 	}{}%
 	
+	% The curriculum vitae has no page number and is not listed in the table of
+	% contents (Thesis Writing Guide, Section 3.5).
 	\chapter*{Curriculum Vitae}
-	\addcontentsline{toc}{chapter}{CURRICULUM VITAE}
+	\thispagestyle{empty}
+	\pagestyle{empty}
 	\input{chapters/curriculum_vitae.tex}
 	
 	\clearpage

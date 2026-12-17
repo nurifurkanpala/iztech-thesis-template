@@ -18,8 +18,12 @@ If you need to give a page number, you can cite like that:
 \autocite[11]{almheiri2021entropy}
 
 You can create a table like that:
+% Captions: in the text only the first word starts with a capital letter, but
+% in the List of Figures/Tables every word does (Thesis Writing Guide, Sections
+% 3.2.2 and 3.1.9). Give the list version in square brackets:
+% \caption[List Version In Title Case]{Text version in sentence case}
 \begin{table}[ht]
-	\caption{An Example Table}
+	\caption[An Example Table]{An example table}
 	\begin{center}
 		\begin{tabular}{|c||c|c|}
 			\hline
@@ -40,7 +44,7 @@ You can create a figure like that:
 	\begin{center}
 		\includegraphics[scale=0.2]{chapters/images/example-figure.png}
 	\end{center}
-	\caption{An Example Figure}
+	\caption[An Example Figure]{An example figure}
 	\label{fig:example}
 \end{figure}
 Also, you can refere a figure like that: "Figure \ref{fig:example}".

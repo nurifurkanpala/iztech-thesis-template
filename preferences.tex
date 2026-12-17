@@ -48,6 +48,10 @@
 \newcommand{\Acknowledgments}{yes}
 \newcommand{\Dedication}{yes}
 \newcommand{\Preface}{no}
+% Declaration of generative AI use (Thesis Writing Guide, Section 3.3.2).
+% Choose "yes" only if generative AI or AI-assisted tools were used in writing.
+% Tools used only to check grammar, spelling or references do not need it.
+\newcommand{\AIDeclaration}{no}
 \newcommand{\ForthCommitteeMember}{no}
 \newcommand{\FifthCommitteeMember}{no}
 \newcommand{\CoSupervisor}{no}
@@ -62,6 +66,8 @@
 }
 
 % Abstract keywords must be separated by commas and limited to a maximum of five.
+% Capitalize the first letter of each word (e.g. Machine Learning). They are
+% printed in italics automatically.
 \newcommand{\AbstractKeywords}{
 	Keyword 1, Keyword 2, Keyword 3
 }
@@ -73,6 +79,8 @@
 }
 
 % Turkish abstract keywords must be separated by commas and limited to a maximum of five.
+% Capitalize the first letter of each word (e.g. Makine Öğrenmesi). They are
+% printed in italics automatically.
 \newcommand{\OzetKeywords}{
 	Kelime 1, Kelime 2, Kelime 3
 }
@@ -88,6 +96,15 @@
 	To my mother
 }
 
+% Fill this if \AIDeclaration is "yes". Replace the bracketed parts and list
+% every tool that was used.
+\newcommand{\AIDeclarationText}{
+	During the preparation of this work, the author used [NAME OF THE TOOL / 
+	SERVICE] in order to [REASON]. After using this tool/service, the author 
+	reviewed and edited the content as needed and takes full responsibility for 
+	the content of the thesis.
+}
+
 % If the preface part does not want to shown, this part can left empty.
 \newcommand{\PrefaceText}{
 	This thesis is ...
@@ -95,55 +112,58 @@
 
 % People Information
 %
+% Surnames are printed in capital letters. Type a surname that contains the
+% Turkish letters i or ı in capital letters (for example, ŞİMŞEK), so that it
+% is not printed as ŞIMŞEK.
+%
 \newcommand{\CommitteeMemberOneTitle}{Professor Dr.}
 \newcommand{\CommitteeMemberOneName}{Hippolyta}
 \newcommand{\CommitteeMemberOneSurname}{Ilithyia}
-\newcommand{\CommitteeMemberOneUniversity}{İzmir Institude of Technology}
+\newcommand{\CommitteeMemberOneUniversity}{İzmir Institute of Technology}
 \newcommand{\CommitteeMemberOneDepartment}{Computer Engineering}
 %
 \newcommand{\CommitteeMemberTwoTitle}{Professor Dr.}
 \newcommand{\CommitteeMemberTwoName}{Daphne}
 \newcommand{\CommitteeMemberTwoSurname}{Neoptolemos}
-\newcommand{\CommitteeMemberTwoUniversity}{İzmir Institude of Technology}
+\newcommand{\CommitteeMemberTwoUniversity}{İzmir Institute of Technology}
 \newcommand{\CommitteeMemberTwoDepartment}{Computer Engineering}
 %
 \newcommand{\CommitteeMemberThreeTitle}{Professor Dr.}
 \newcommand{\CommitteeMemberThreeName}{Hekate}
 \newcommand{\CommitteeMemberThreeSurname}{Adrastea}
-\newcommand{\CommitteeMemberThreeUniversity}{İzmir Institude of Technology}
+\newcommand{\CommitteeMemberThreeUniversity}{İzmir Institute of Technology}
 \newcommand{\CommitteeMemberThreeDepartment}{Computer Engineering}
 %
 % Fill this block if the fourth committee member exists.
 \newcommand{\CommitteeMemberFourTitle}{Professor Dr.}
 \newcommand{\CommitteeMemberFourName}{Delia}
 \newcommand{\CommitteeMemberFourSurname}{Orestes}
-\newcommand{\CommitteeMemberFourUniversity}{İzmir Institude of Technology}
+\newcommand{\CommitteeMemberFourUniversity}{İzmir Institute of Technology}
 \newcommand{\CommitteeMemberFourDepartment}{Computer Engineering}
 %
 % Fill this block if the fifth committee member exists.
 \newcommand{\CommitteeMemberFiveTitle}{Professor Dr.}
 \newcommand{\CommitteeMemberFiveName}{Kadmos}
 \newcommand{\CommitteeMemberFiveSurname}{Maera}
-\newcommand{\CommitteeMemberFiveUniversity}{İzmir Institude of Technology}
+\newcommand{\CommitteeMemberFiveUniversity}{İzmir Institute of Technology}
 \newcommand{\CommitteeMemberFiveDepartment}{Computer Engineering}
 %
 \newcommand{\SupervisorTitle}{Professor Dr.}
 \newcommand{\SupervisorName}{Afina}
 \newcommand{\SupervisorSurname}{Alcyone}
-\newcommand{\SupervisorUniversity}{İzmir Institude of Technology}
+\newcommand{\SupervisorUniversity}{İzmir Institute of Technology}
 \newcommand{\SupervisorDepartment}{Computer Engineering}
 %
 % Fill this block if the co-supervisor exists.
 \newcommand{\CoSupervisorTitle}{Professor Dr.}
 \newcommand{\CoSupervisorName}{Asterius}
 \newcommand{\CoSupervisorSurname}{Minos}
-\newcommand{\CoSupervisorUniversity}{İzmir Institude of Technology}
+\newcommand{\CoSupervisorUniversity}{İzmir Institute of Technology}
 \newcommand{\CoSupervisorDepartment}{Computer Engineering}
 %
 \newcommand{\HeadOfTheDepartmentTitle}{Professor Dr.}
 \newcommand{\HeadOfTheDepartmentName}{Galatea}
 \newcommand{\HeadOfTheDepartmentSurname}{Hekate}
-\newcommand{\HeadOfTheDepartmentDepartment}{Computer Engineering}
 %
 \newcommand{\HeadOfTheGraduateSchoolTitle}{Professor Dr.}
 \newcommand{\HeadOfTheGraduateSchoolName}{Lysithea}
