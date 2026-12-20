@@ -32,7 +32,13 @@
 % right-hand side.
 % hyperref does not see this page, so its PDF page label (an empty one) is stored
 % here; otherwise PDF viewers would show the page numbers one page off.
-\AddToHook{shipout/after}{\if@twoside\else\thesisblankback\fi}
+% The PDF for the CD (thesis-cd.tex) is the same as the printed thesis but has
+% no such blank backs (Graduate School's instruction); thesis-cd.tex defines
+% \ThesisCDVersion before loading thesis-print.tex. Page numbers do not change,
+% since the blank backs are not counted.
+\ifdefined\ThesisCDVersion\else
+	\AddToHook{shipout/after}{\if@twoside\else\thesisblankback\fi}
+\fi
 \newcommand{\thesisblankback}{%
 	\RawShipout\hbox{}%
 	\ifdefined\HyPL@StorePageLabel
